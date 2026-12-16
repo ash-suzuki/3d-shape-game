@@ -39,22 +39,23 @@ h1 img { width:1.52em }
 
 main { display:grid; grid-template-rows:minmax(0,1fr) auto }
 .boards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); position:relative; isolation:isolate;
-  background:radial-gradient(ellipse 40% 70% at 24% 50%,#eae6ff 0%,transparent 95%),
-             radial-gradient(ellipse 40% 70% at 76% 50%,#d9f7f3 0%,transparent 95%) }
+  background:radial-gradient(ellipse 40% 70% at 24% 50%,#e9edf2 0%,transparent 95%),
+             radial-gradient(ellipse 40% 70% at 76% 50%,#dcecff 0%,transparent 95%) }
 .boards:before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(circle,#7485ac30 1px,transparent 1.3px) center/23px 23px; mask-image:linear-gradient(transparent,black 14%,black 86%,transparent) }
 .board { position:relative; color:var(--accent); min-height:0; container-type:size }
-.example { --accent:#7756e2; --soft:#eee9ff }
+.example { --accent:#687180; --soft:#eff1f5 }
 #model { opacity:.67 }
-.player { --accent:#007e74; --soft:#d9f6f1 }
+.player { --accent:#0b57d0; --soft:#dceaff }
 .board:after { position:absolute; content:""; z-index:-1; width:55cqmin; height:6cqmin; left:50%; transform:translateX(-50%); bottom:5%; background:radial-gradient(ellipse,var(--accent),transparent 70%); opacity:.22; filter:blur(7px) }
 .board h2,#hint,#restore,#advance { position:absolute; z-index:1 }
 .board h2 { top:5px; left:50%; transform:translateX(-50%); font-size:16px; padding:5px 16px; border-radius:30px; background:var(--soft); pointer-events:none; white-space:nowrap }
-#restore { top:2%; right:var(--gutter); border-radius:50%; width:40px; height:40px; justify-content:center; color:#397976; font-size:15px; background:#fff9 }
+.player h2 br { display:none }
+#restore { top:2%; right:var(--gutter); border-radius:50%; width:40px; height:40px; justify-content:center; color:var(--accent); font-size:15px; background:#fff9 }
 #restore:hover { background:var(--soft) }
 canvas { display:block; width:100%; height:calc(100% - 63px); position:absolute; top:50px }
 #piece { cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; outline-offset:-4px }
 #piece:active { cursor:grabbing }
-#hint { bottom:3%; right:var(--gutter); pointer-events:none; color:#437774; font-size:14px; font-weight:600 }
+#hint { bottom:3%; right:var(--gutter); pointer-events:none; color:#315da4; font-size:14px; font-weight:600 }
 #success { position:absolute; inset:0; pointer-events:none }
 #success strong { display:block; position:absolute; top:calc(50% + 18px); left:50%; transform:translate(-50%,-50%) rotate(-10deg); font-size:min(21cqw,22cqh); font-weight:1000; color:#ff0b21; white-space:nowrap; opacity:.35; animation:pulse .5s ease-in-out infinite }
 @keyframes pulse { 0%,100% { opacity:.22 } 50% { opacity:.48 } }
@@ -117,8 +118,8 @@ dialog form button { margin:20px auto 0 }
 }
 @media(orientation:portrait) {
   .boards { grid-template-columns:1fr; grid-template-rows:repeat(2,minmax(0,1fr));
-    background:radial-gradient(ellipse 70% 40% at 50% 24%,#eae6ff,transparent 95%),
-               radial-gradient(ellipse 70% 40% at 50% 76%,#d9f7f3,transparent 95%) }
+    background:radial-gradient(ellipse 70% 40% at 50% 24%,#e9edf2,transparent 95%),
+               radial-gradient(ellipse 70% 40% at 50% 76%,#dcecff,transparent 95%) }
   canvas { height:100%; top:0 }
   .board h2 { left:var(--gutter); transform:none; top:5%; padding:4px 10px; font-size:14px }
   #restore { top:5% }
@@ -223,4 +224,11 @@ dialog form button { margin:20px auto 0 }
   @container (max-width:300px) or (max-aspect-ratio: 3/2) {
     canvas { height:calc(100% - 48px); top:24px }
   }
+}
+
+/* Wrap the instruction in the corner without shrinking the drawing. */
+@media (orientation:portrait) and (max-width:520px),
+       (orientation:landscape) and (max-height:620px) and (max-width:900px) {
+  .player h2 { top:2px; left:5px; padding-inline:4px; text-align:center; line-height:1.2; border-radius:11px }
+  .player h2 br { display:block }
 }

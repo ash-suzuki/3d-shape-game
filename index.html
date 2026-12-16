@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ピタっと3D</title>
   <link rel="icon" href="cube.svg?v=36a649643fb2">
-  <link rel="stylesheet" href="style.css?v=dfa92be56137">
+  <link rel="stylesheet" href="style.css?v=ff2633cbf59d">
   <script defer src="vendor/three.js?v=13c07afafb00"></script>
   <script defer src="shapes.js?v=3d7f88e3ab04"></script>
-  <script defer src="render.js?v=0e74ceb2312b"></script>
+  <script defer src="render.js?v=f79ceaafdcc1"></script>
   <script defer src="game.js?v=34025f1772a4"></script>
 </head>
 <body>
@@ -45,7 +45,7 @@
         <canvas id="model" aria-label="お手本の図形"></canvas>
       </div>
       <div class="board player">
-        <h2><svg><use href="#box"/></svg><span>あなたの<ruby>図形<rt>ずけい</rt></ruby></span></h2>
+        <h2><svg><use href="#box"/></svg><span>お<ruby>手本<rt>てほん</rt></ruby>に<br><ruby>合<rt>あ</rt></ruby>わせよう！</span></h2>
         <button id="restore" title="さいしょの むきに もどす" aria-label="最初の向きに戻す"><svg><use href="#reset"/></svg></button>
         <canvas id="piece" tabindex="0" aria-label="ドラッグ、矢印キー、Q・Eキーで回転"></canvas>
         <div id="hint"><svg><use href="#hand"/></svg><span>ドラッグで<ruby>回転<rt>かいてん</rt></ruby></span></div>
@@ -72,7 +72,7 @@
 
   <dialog id="guide" aria-labelledby="guideTitle">
     <h2 id="guideTitle"><ruby>遊<rt>あそ</rt></ruby>び<ruby>方<rt>かた</rt></ruby></h2>
-    <p>あなたの<ruby>図形<rt>ずけい</rt></ruby>を<ruby>指<rt>ゆび</rt></ruby>やマウスでドラッグして、お<ruby>手本<rt>てほん</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>向<rt>む</rt></ruby>きにしよう。</p>
+    <p><ruby>青<rt>あお</rt></ruby>い<ruby>図形<rt>ずけい</rt></ruby>を<ruby>指<rt>ゆび</rt></ruby>やマウスでドラッグして、お<ruby>手本<rt>てほん</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>向<rt>む</rt></ruby>きにしよう。</p>
     <p><ruby>中心付近<rt>ちゅうしんふきん</rt></ruby>を<ruby>上下左右<rt>じょうげさゆう</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かすと<ruby>立体<rt>りったい</rt></ruby>が<ruby>傾<rt>かたむ</rt></ruby>きます。<ruby>外側<rt>そとがわ</rt></ruby>を<ruby>円<rt>えん</rt></ruby>を<ruby>描<rt>えが</rt></ruby>くようになぞると、<ruby>画面<rt>がめん</rt></ruby>に<ruby>沿<rt>そ</rt></ruby>って<ruby>回<rt>まわ</rt></ruby>せます。</p>
     <p><ruby>許容誤差<rt>きょようごさ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るとピタッと<ruby>止<rt>と</rt></ruby>まってクリア！そのまま<ruby>大<rt>おお</rt></ruby>きめに<ruby>動<rt>うご</rt></ruby>かすと、また<ruby>回<rt>まわ</rt></ruby>せます。<ruby>球<rt>きゅう</rt></ruby>はどの<ruby>向<rt>む</rt></ruby>きでも<ruby>同<rt>おな</rt></ruby>じなので、<ruby>最初<rt>さいしょ</rt></ruby>からクリアです。</p>
     <p><ruby>図形名<rt>ずけいめい</rt></ruby>から<ruby>練習<rt>れんしゅう</rt></ruby>する<ruby>立体<rt>りったい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>べます。キーボードでは<ruby>図形<rt>ずけい</rt></ruby>を<ruby>選択<rt>せんたく</rt></ruby>して、<ruby>矢印<rt>やじるし</rt></ruby>キーと Q・E で<ruby>回転<rt>かいてん</rt></ruby>、Shift を<ruby>押<rt>お</rt></ruby>しながらで<ruby>微調整<rt>びちょうせい</rt></ruby>できます。</p>

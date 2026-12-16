@@ -8,9 +8,12 @@ const drawShape = (() => {
   const camera = new V(0,0,5)
   const light = new V(-0.5,0.8,0.4).normalize()
   const palettes = [
-    {hue:253, ink:'#5331cb', rear:'#6953da', shine:'#e4dcff', mid:'#9880ff', dark:'#5834de'},
-    {hue:173, ink:'#00665e', rear:'#008c88', shine:'#a5ffef', mid:'#13c9b0', dark:'#007b7b'}
+    {hue:215, saturation:11, lightness:72, ink:'#657183', rear:'#637083',
+      shine:'#f3f5f8', mid:'#b3bcc7', dark:'#697686'},
+    {hue:211, saturation:94, lightness:50, ink:'#0b47ae', rear:'#2364ca',
+      shine:'#c7ebff', mid:'#318bfa', dark:'#1047ba'}
   ]
+  const tone = (color,l,shift=0) => `hsl(${color.hue+shift} ${color.saturation}% ${l}%)`
   const project = p => {
     const scale = camera.z / (camera.z - p.z)
     return [p.x * scale, -p.y * scale]
@@ -32,11 +35,11 @@ const drawShape = (() => {
       const normal = b.clone().sub(a).cross(c.clone().sub(a)).normalize()
       const front = Number(normal.dot(camera.clone().sub(a)) > 0)
       const shade = normal.dot(light)
-      const brightness = color.hue === 253 ? 67 : 41
+      const brightness = color.lightness
       const l = front ? brightness + 19 * shade : brightness + 16 + 8 * shade
       const fill = ctx.createLinearGradient(-0.5,-1,0.5,1)
-      fill.addColorStop(0, 'hsl(' + color.hue + ' 96% ' + (l+9) + '%)')
-      fill.addColorStop(1, 'hsl(' + (color.hue+5) + ' 91% ' + (l-7) + '%)')
+      fill.addColorStop(0, tone(color,l+9,-3))
+      fill.addColorStop(1, tone(color,l-7,5))
       layers[front].push({outline:path(face.map(i => projected[i])),fill})
       if (edges) face.forEach((i,k) => {
         const j = face[(k+1)%face.length]
@@ -138,8 +141,8 @@ const drawShape = (() => {
       const cone = ctx.createConicGradient(0,x,y)
       for (let i=0; i<=64; i++) {
         const t = i*Math.PI/32
-        const l = 58 + 32*(light.x*Math.cos(t)-light.y*Math.sin(t))
-        cone.addColorStop(i/64,'hsl(' + color.hue + ' 90% ' + l + '%)')
+        const l = color.lightness + 4 + 25*(light.x*Math.cos(t)-light.y*Math.sin(t))
+        cone.addColorStop(i/64,tone(color,l))
       }
       ctx.globalAlpha = eye.y < dimensions.base ? 0.32 : 0.64
       ctx.fillStyle = cone
