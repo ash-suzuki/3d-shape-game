@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>立体マッチ | 3D図形の回転ゲーム</title>
+  <title>ピタっと3D</title>
   <link rel="icon" href="cube.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="vendor/three.js"></script>
@@ -23,65 +23,64 @@
     <symbol id="angle" viewBox="0 0 24 24"><path d="M21 20H3L17 3M10 12q4 3 4 8"/></symbol>
     <symbol id="size" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M4 4l5 5m6 6 5 5M4 20l5-5m6-6 5-5"/></symbol>
     <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></symbol>
   </svg>
   <header>
-    <div class="bar">
-      <h1><img src="cube.svg" alt="">立体マッチ</h1>
-      <div class="score"><svg><use href="#trophy"/></svg>クリア <b id="count">0</b></div>
-      <button id="help"><svg><use href="#question"/></svg>遊び方</button>
-    </div>
-  </header>
-
-  <main>
+    <h1><img src="cube.svg" alt="">ピタっと3D</h1>
     <div class="names">
-      <label class="picker">
-        <ruby><span id="ja"></span><rt id="kana"></rt></ruby><ruby class="subname"><span id="variant"></span><rt id="reading"></rt></ruby>
-        <svg><use href="#down"/></svg>
-        <select id="choose" aria-label="図形を選ぶ"></select>
-      </label>
+      <button id="choose" aria-haspopup="dialog" aria-label="図形を選ぶ">
+        <span id="ja"></span><svg><use href="#down"/></svg>
+      </button>
       <span lang="zh-Hant" id="zh"></span>
       <span lang="en" id="en"></span>
     </div>
-
+    <div class="actions">
+      <div class="score"><svg><use href="#trophy"/></svg>クリア <b id="count">0</b></div>
+      <button id="help"><svg><use href="#question"/></svg><span><ruby>遊<rt>あそ</rt></ruby>び<ruby>方<rt>かた</rt></ruby></span></button>
+    </div>
+  </header>
+  <main>
     <section class="boards" aria-label="図形の向きを合わせよう">
       <div class="board example">
-        <h2><svg><use href="#target"/></svg>お手本</h2>
+        <h2><svg><use href="#target"/></svg><span>お<ruby>手本<rt>てほん</rt></ruby></span></h2>
         <canvas id="model" aria-label="お手本の図形"></canvas>
       </div>
       <div class="board player">
-        <h2><svg><use href="#box"/></svg>あなたの図形</h2>
-        <button id="restore" title="最初の向きに戻す" aria-label="最初の向きに戻す"><svg><use href="#reset"/></svg></button>
+        <h2><svg><use href="#box"/></svg><span>あなたの<ruby>図形<rt>ずけい</rt></ruby></span></h2>
+        <button id="restore" title="さいしょの むきに もどす" aria-label="最初の向きに戻す"><svg><use href="#reset"/></svg></button>
         <canvas id="piece" tabindex="0" aria-label="ドラッグ、矢印キー、Q・Eキーで回転"></canvas>
-        <div id="hint"><svg><use href="#hand"/></svg>ドラッグで回転</div>
+        <div id="hint"><svg><use href="#hand"/></svg><span>ドラッグで<ruby>回転<rt>かいてん</rt></ruby></span></div>
         <div id="success" hidden>
-          <strong role="status"><svg><use href="#check"/></svg>クリア！</strong>
-          <button id="advance">次へ<svg><use href="#next"/></svg></button>
+          <strong role="status">クリア！</strong>
+          <button id="advance"><span><ruby>次<rt>つぎ</rt></ruby>へ</span><svg><use href="#next"/></svg></button>
         </div>
       </div>
     </section>
 
-    <section class="settings panel" aria-label="設定">
-      <label><svg><use href="#box"/></svg>辺を表示<input type="checkbox" role="switch" id="edges" checked></label>
-      <label><svg><use href="#angle"/></svg>許容誤差<input type="range" min="1" max="30" value="10" id="tolerance"><output for="tolerance"></output></label>
-      <label><svg><use href="#size"/></svg>表示サイズ<input type="range" min="60" max="120" step="5" value="100" id="sizeControl"><output for="sizeControl"></output></label>
-    </section>
-
-    <section class="facts panel" aria-label="図形のデータ">
+    <section class="facts" aria-label="図形のデータ">
       <table>
-        <thead><tr><th>面の数</th><th>辺の数</th><th>頂点の数</th><th>体積 <i>V</i></th><th>表面積 <i>S</i></th></tr></thead>
+        <thead><tr><th><ruby>面<rt>めん</rt></ruby>の<ruby>数<rt>かず</rt></ruby></th><th><ruby>辺<rt>へん</rt></ruby>の<ruby>数<rt>かず</rt></ruby></th><th><ruby>頂点<rt>ちょうてん</rt></ruby>の<ruby>数<rt>かず</rt></ruby></th><th><ruby>体積<rt>たいせき</rt></ruby> <i>V</i></th><th><ruby>表面積<rt>ひょうめんせき</rt></ruby> <i>S</i></th></tr></thead>
         <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
       </table>
       <p id="note"></p>
     </section>
   </main>
+  <footer class="settings" aria-label="設定">
+    <label><svg><use href="#box"/></svg><span><ruby>辺<rt>へん</rt></ruby>を<ruby>表示<rt>ひょうじ</rt></ruby></span><input type="checkbox" role="switch" id="edges" checked></label>
+    <label><svg><use href="#angle"/></svg><span><ruby>許容誤差<rt>きょようごさ</rt></ruby></span><input type="range" min="1" max="30" value="10" id="tolerance"><output for="tolerance"></output></label>
+    <label><svg><use href="#size"/></svg><span><ruby>表示<rt>ひょうじ</rt></ruby>サイズ</span><input type="range" min="60" max="120" step="5" value="115" id="sizeControl"><output for="sizeControl"></output></label>
+  </footer>
 
   <dialog id="guide" aria-labelledby="guideTitle">
-    <h2 id="guideTitle">遊び方</h2>
-    <p>右の図形を指やマウスでドラッグして、左のお手本と同じ向きにしよう。</p>
-    <p>中心付近を上下左右に動かすと立体が傾きます。外側を円を描くようになぞると、画面に沿って回せます。</p>
-    <p>許容誤差に入るとピタッと止まってクリア！そのまま大きめに動かすと、また回せます。球はどの向きでも同じなので、最初からクリアです。</p>
-    <p>図形名から練習する立体を選べます。キーボードでは図形を選択して、矢印キーと Q・E で回転、Shift を押しながらで微調整できます。</p>
+    <h2 id="guideTitle"><ruby>遊<rt>あそ</rt></ruby>び<ruby>方<rt>かた</rt></ruby></h2>
+    <p>あなたの<ruby>図形<rt>ずけい</rt></ruby>を<ruby>指<rt>ゆび</rt></ruby>やマウスでドラッグして、お<ruby>手本<rt>てほん</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>向<rt>む</rt></ruby>きにしよう。</p>
+    <p><ruby>中心付近<rt>ちゅうしんふきん</rt></ruby>を<ruby>上下左右<rt>じょうげさゆう</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かすと<ruby>立体<rt>りったい</rt></ruby>が<ruby>傾<rt>かたむ</rt></ruby>きます。<ruby>外側<rt>そとがわ</rt></ruby>を<ruby>円<rt>えん</rt></ruby>を<ruby>描<rt>えが</rt></ruby>くようになぞると、<ruby>画面<rt>がめん</rt></ruby>に<ruby>沿<rt>そ</rt></ruby>って<ruby>回<rt>まわ</rt></ruby>せます。</p>
+    <p><ruby>許容誤差<rt>きょようごさ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るとピタッと<ruby>止<rt>と</rt></ruby>まってクリア！そのまま<ruby>大<rt>おお</rt></ruby>きめに<ruby>動<rt>うご</rt></ruby>かすと、また<ruby>回<rt>まわ</rt></ruby>せます。<ruby>球<rt>きゅう</rt></ruby>はどの<ruby>向<rt>む</rt></ruby>きでも<ruby>同<rt>おな</rt></ruby>じなので、<ruby>最初<rt>さいしょ</rt></ruby>からクリアです。</p>
+    <p><ruby>図形名<rt>ずけいめい</rt></ruby>から<ruby>練習<rt>れんしゅう</rt></ruby>する<ruby>立体<rt>りったい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>べます。キーボードでは<ruby>図形<rt>ずけい</rt></ruby>を<ruby>選択<rt>せんたく</rt></ruby>して、<ruby>矢印<rt>やじるし</rt></ruby>キーと Q・E で<ruby>回転<rt>かいてん</rt></ruby>、Shift を<ruby>押<rt>お</rt></ruby>しながらで<ruby>微調整<rt>びちょうせい</rt></ruby>できます。</p>
+    <form method="dialog"><button>とじる</button></form>
+  </dialog>
+  <dialog id="picker" aria-labelledby="pickerTitle">
+    <h2 id="pickerTitle"><ruby>図形<rt>ずけい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ</h2>
+    <div id="choices"></div>
     <form method="dialog"><button>とじる</button></form>
   </dialog>
 </body>

@@ -36,7 +36,7 @@ function enumerate(vertices) {
   return rotations
 }
 
-const orders = [12,24,24,60,60, 6,8,10,12,14,16,18,20,null, 3,4,5,6,7,8,9,10]
+const orders = [12,24,24,60,60, 6,8,10,12,14,16,18,20,null, 3,4,5,6,7,8,9,10,null,null,null,null,null,4]
 const target = turn(new V(2,-1,3).normalize(),1.24)
 for (const [i,s] of all.entries()) {
   test(s.en, () => {
@@ -76,3 +76,25 @@ for (const [i,s] of all.entries()) {
     }
   })
 }
+
+test('All prisms and pyramids use the golden ratio of height to base diameter', () => {
+  const phi = (1 + Math.sqrt(5))/2
+  for (const s of all.slice(5,23)) {
+    if (s.dimensions) {
+      const {base,top,r} = s.dimensions
+      close((top-base)/(2*r),phi)
+    } else {
+      const base = s.polygons[0].map(i => s.vertices[i])
+      const diameter = Math.max(...base.map(p => p.distanceTo(base[0])))
+      close((s.vertices.at(-1).y-base[0].y)/diameter,phi)
+    }
+  }
+})
+
+test('Every rectangular prism face has unequal side lengths', () => {
+  const {vertices,polygons} = all.find(s => s.ja === '直方体')
+  assert.equal(polygons.length,6)
+  for (const [a,b,c] of polygons) {
+    assert.notEqual(vertices[a].distanceTo(vertices[b]),vertices[b].distanceTo(vertices[c]))
+  }
+})

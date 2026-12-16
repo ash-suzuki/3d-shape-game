@@ -1,3 +1,6 @@
+// Leave room for perspective, outlines and antialiasing at maximum size.
+const drawingRadius = (w,h,size) => Math.min(w,h)*0.48*size/120
+
 // Convex solids have at most one back and one front surface at any pixel.
 // Paint those two layers separately, keeping the true edges of each face.
 const drawShape = (() => {
@@ -6,7 +9,7 @@ const drawShape = (() => {
   const light = new V(-0.5,0.8,0.4).normalize()
   const palettes = [
     {hue:253, ink:'#5331cb', rear:'#6953da', shine:'#e4dcff', mid:'#9880ff', dark:'#5834de'},
-    {hue:173, ink:'#00877f', rear:'#12a69f', shine:'#cbfff4', mid:'#44dfc8', dark:'#00a09a'}
+    {hue:173, ink:'#00665e', rear:'#008c88', shine:'#a5ffef', mid:'#13c9b0', dark:'#007b7b'}
   ]
   const project = p => {
     const scale = camera.z / (camera.z - p.z)
@@ -29,7 +32,7 @@ const drawShape = (() => {
       const normal = b.clone().sub(a).cross(c.clone().sub(a)).normalize()
       const front = Number(normal.dot(camera.clone().sub(a)) > 0)
       const shade = normal.dot(light)
-      const brightness = color.hue === 253 ? 64 : 48
+      const brightness = color.hue === 253 ? 67 : 41
       const l = front ? brightness + 19 * shade : brightness + 16 + 8 * shade
       const fill = ctx.createLinearGradient(-0.5,-1,0.5,1)
       fill.addColorStop(0, 'hsl(' + color.hue + ' 96% ' + (l+9) + '%)')
@@ -42,7 +45,7 @@ const drawShape = (() => {
       })
     }
     layers.forEach((faces, side) => {
-      ctx.globalAlpha = side ? 0.69 : 0.48
+      ctx.globalAlpha = side ? 0.72 : 0.52
       for (const {outline,fill} of faces) {
         ctx.fillStyle = fill
         ctx.fill(outline)
@@ -78,7 +81,8 @@ const drawShape = (() => {
     return [...half(points), ...half(points.reverse())]
   }
 
-  function curved(ctx, kind, q, color, edges, width) {
+  function curved(ctx, shape, q, color, edges, width) {
+    const {kind, dimensions} = shape
     const rim = [], caps = []
     let highlight = [-0.34,-0.46]
     const eye = camera.clone().applyQuaternion(q.clone().invert())
@@ -94,12 +98,11 @@ const drawShape = (() => {
       rim.push(...circle)
       caps.push({outline:path(circle),front:sign*(eye.y-y)>0})
     }
-    if (kind === 'cylinder') {
-      cap(-0.65,0.76,-1)
-      cap(0.65,0.76,1)
-    } else if (kind === 'cone') {
-      cap(-0.45,0.9,-1)
-      rim.push(view(new V(0,1,0)))
+    if (dimensions) {
+      const {base,top,r} = dimensions
+      cap(base,r,-1)
+      if (kind === 'cylinder') cap(top,r,1)
+      else rim.push(view(new V(0,top,0)))
     } else {
       // Transform the camera to unit-sphere space. The tangency circle
       // lies on eye · p = 1. Map it back to obtain a smooth silhouette.
@@ -138,7 +141,7 @@ const drawShape = (() => {
         const l = 58 + 32*(light.x*Math.cos(t)-light.y*Math.sin(t))
         cone.addColorStop(i/64,'hsl(' + color.hue + ' 90% ' + l + '%)')
       }
-      ctx.globalAlpha = eye.y < -0.45 ? 0.32 : 0.64
+      ctx.globalAlpha = eye.y < dimensions.base ? 0.32 : 0.64
       ctx.fillStyle = cone
       ctx.fill(body)
     }
@@ -170,12 +173,12 @@ const drawShape = (() => {
     const ctx = canvas.getContext('2d')
     ctx.resetTransform()
     ctx.clearRect(0,0,canvas.width,canvas.height)
-    const radius = Math.min(w,h)*0.39*size/100
+    const radius = drawingRadius(w,h,size)
     ctx.translate(canvas.width/2,canvas.height/2)
     ctx.scale(radius*dpr,radius*dpr)
     ctx.lineJoin = ctx.lineCap = 'round'
     const args = [rotation,palettes[side],edges,Math.max(1.45,radius*0.021)/radius]
-    if (shape.kind) curved(ctx,shape.kind,...args)
+    if (shape.kind) curved(ctx,shape,...args)
     else polyhedron(ctx,shape,...args)
   }
 })()
